@@ -1,0 +1,95 @@
+<div class="page">
+  <header class="topbar">
+    <div>
+      <span class="eyebrow">ANGULAR CRUD PROJECT</span>
+      <h1>Student Management System</h1>
+      <p>Create, read, update and delete student records.</p>
+    </div>
+    <div class="badge">{{ students.length }} Students</div>
+  </header>
+
+  <main class="container">
+    <section class="card form-card">
+      <div class="section-title">
+        <div>
+          <h2>{{ editingId === null ? 'Add New Student' : 'Update Student' }}</h2>
+          <p>{{ editingId === null ? 'Enter student details below.' : 'Edit the selected student details.' }}</p>
+        </div>
+        <button *ngIf="editingId !== null" class="btn secondary" type="button" (click)="resetForm()">Cancel</button>
+      </div>
+
+      <div class="alert" *ngIf="message">{{ message }}</div>
+
+      <form (ngSubmit)="submit()">
+        <div class="grid">
+          <label>
+            Full Name
+            <input name="name" [(ngModel)]="form.name" placeholder="e.g. Amani Juma" required>
+          </label>
+
+          <label>
+            Email
+            <input name="email" type="email" [(ngModel)]="form.email" placeholder="student@example.com" required>
+          </label>
+
+          <label>
+            Course
+            <input name="course" [(ngModel)]="form.course" placeholder="e.g. Computer Science" required>
+          </label>
+
+          <label>
+            Phone
+            <input name="phone" [(ngModel)]="form.phone" placeholder="07XXXXXXXX">
+          </label>
+        </div>
+
+        <button class="btn primary" type="submit">
+          {{ editingId === null ? '+ Add Student' : '✓ Update Student' }}
+        </button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <div>
+          <h2>Student Records</h2>
+          <p>All records are saved in your browser using LocalStorage.</p>
+        </div>
+        <input class="search" [(ngModel)]="searchTerm" placeholder="Search students...">
+      </div>
+
+      <div class="table-wrap" *ngIf="filteredStudents.length; else empty">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Phone</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let student of filteredStudents">
+              <td><span class="id">{{ student.id }}</span></td>
+              <td><strong>{{ student.name }}</strong></td>
+              <td>{{ student.email }}</td>
+              <td>{{ student.course }}</td>
+              <td>{{ student.phone || '—' }}</td>
+              <td class="actions">
+                <button class="btn edit" type="button" (click)="edit(student)">Edit</button>
+                <button class="btn danger" type="button" (click)="delete(student.id)">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ng-template #empty>
+        <div class="empty">
+          <div class="empty-icon">📚</div>
+          <h3>No students found</h3>
+          <p>Add a student using the form above.</p>
+        </div>
+      </ng-template>
+    </section>
+  </main>
+
+  <footer>Student CRUD System • Built with Angular</footer>
+</div>
